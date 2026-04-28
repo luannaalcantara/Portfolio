@@ -2,6 +2,12 @@
 <html lang="pt-br">
 
 <head>
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonte do Google - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
 
     <meta charset="UTF-8">
 
@@ -14,6 +20,12 @@
     <meta name="robots" content="index, follow">
 
     <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+
+    <!-- SWIPER CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Link para a Folha de Estilo da Página - CSS -->
+    <link rel="stylesheet" href="./assets/css/style.css">
 
     <title> Portfólio Pessoal </title>
 </head>
@@ -52,8 +64,8 @@
                     ao meu portfólio!</p>
 
                 <div class="buttons-container">
-                    <a href="#contact" class="botão">Entre em contato</a>
-                    <a href="#about" class="botão-outline">Saiba mais...</a>
+                    <a href="#contact" class="botao">Entre em contato</a>
+                    <a href="#about" class="botao-outline">Saiba mais...</a>
 
                 </div>
 
@@ -62,7 +74,7 @@
             <!--- IMAGEM-->
 
             <figure class="hero-image">
-                <img src="./assets/img/foto_dev_woman.svg" alt="Foto da autora." class="float-animation" width="400">
+                <img src="./assets/img/foto_dev_woman.svg" alt="Foto da autora." class="float-animation">
             </figure>
 
         </section>
@@ -70,7 +82,7 @@
         <!-- Seção Sobre o autor -->
         <section id="about" class="section-container about-container">
             <figure class="about-image">
-                <img src="./assets/img/avatar_dev_woman.svg" alt="Foto de Perfil da Autora." width="300">
+                <img src="./assets/img/avatar_dev_woman.svg" alt="Foto de Perfil da Autora.">
 
             </figure>
 
@@ -85,24 +97,29 @@
                     Vamos construir algo incrível juntos!
                 </p>
 
-                <div class="buttons-buttons-data">
-                    <div class="buttons-container">
-                        <a href="#" target="_blank" class="botao">Github</a>
-                        <a href="#" target="_blank" class="botao-outline">linkedin</a>
+                <div class="about-buttons-data">
 
+                    <div class="about-buttons">
+                        <a href="https://github.com/luannaalcantara" target="_blank" rel="noopener noreferrer"
+                            class="botao">
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/luanna-alc%C3%A2ntara/" target="_blank"
+                            rel="noopener noreferrer" class="botao-outline">
+                            LinkedIn
+                        </a>
                     </div>
 
-                    <div class="buttons-container">
+                    <div class="data-container">
                         <div class="data-item">
                             <span class="data-number">100</span>
-                            <span class="" data-label">Seguidores</span>
+                            <span>Seguidores</span>
                         </div>
 
                         <div class="data-item">
                             <span class="data-number">10</span>
-                            <span class="data-label">Repositórios</span>
+                            <span>Repositórios</span>
                         </div>
-
                     </div>
 
                 </div>
@@ -121,7 +138,7 @@
 
                         <article class="project-card">
                             <figure class="project-image">
-                                <img src="./assets/icons/languages/github.svg" alt="Icone Github" width="100">
+                                <img src="./assets/icons/languages/github.svg" alt="Icone Github">
                             </figure>
 
                             <div class="project-content">
@@ -133,7 +150,8 @@
                                 </div>
 
                                 <div class="project-buttons">
-                                    <a href="#" target="_blank" class="botao botao-sm">
+                                    <a href="https://github.com/luannaalcantara" target="_blank"
+                                        rel="noopener noreferrer" class="botao botao-sm">
                                         GitHub
                                     </a>
                                     <a href="#" target="_blank" class="botao-outline botao-sm">
@@ -147,7 +165,7 @@
                 </div>
 
                 <!-- Botoes de navegação -->
-                <div class="swiper-button-next"></div>  
+                <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
 
                 <!-- Paginação -->
@@ -166,15 +184,19 @@
                 <p> Sinta-se à vontade para entrar em contato comigo!</p>
 
                 <div class="social-container">
-                    <a href="#" target="_blank" class="social-icon" aria-label="LinkeIn">
-                        <img src="./assets/icons/social/linkedin.svg" alt="Icone LinkedIn" width="40">
+
+                    <a href="https://www.linkedin.com/in/luanna-alc%C3%A2ntara/" target="_blank"
+                        rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+                        <img src="./assets/icons/social/linkedin.svg" alt="Icone LinkedIn">
                     </a>
-                    <a href="#" target="_blank" class="social-icon" aria-label="GitHub">
-                        <img src="./assets/icons/social/github.svg" alt="Icone GitHub" width="40">
-                        </a>
-                        <a href="#" target="_blank" class="social-icon" aria-label="Instagram">
-                            <img src="./assets/icons/social/instagram.svg" alt="Icone Instagram" width="40">
-                        </a>
+
+                    <a href="https://github.com/luannaalcantara" target="_blank" rel="noopener noreferrer"
+                        class="social-icon" aria-label="GitHub">
+                        <img src="./assets/icons/social/github.svg" alt="Icone GitHub">
+                    </a>
+                    <a href="#" target="_blank" class="social-icon" aria-label="Instagram">
+                        <img src="./assets/icons/social/instagram.svg" alt="Icone Instagram">
+                    </a>
                 </div>
             </article>
 
