@@ -945,7 +945,9 @@ header nav {
 
 .social-container {
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
+    max-width: 34rem;
+    margin: 0 auto var(--spacing-md);
     gap: var(--spacing-md);
 }
 
