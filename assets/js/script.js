@@ -2,7 +2,8 @@
 const about = document.querySelector('#about');
 
 // Seletor da Seção Projects (Carrossel)
-const swiperWrapper = document.querySelector('.swiper-wrapper');
+const swiperWrapper = document.querySelector('.projects-swiper .swiper-wrapper');
+const groupSwiperWrapper = document.querySelector('.group-projects-swiper .swiper-wrapper');
 
 // Seletor do Formulário
 const formulario = document.querySelector('#formulario');
@@ -12,27 +13,35 @@ const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
 // Função para buscar os dados do Perfil do GitHub
 async function getAboutGithub() {
-    try {
-        const resposta = await fetch('https://api.github.com/users/luannaalcantara');
-        const perfil = await resposta.json();
+  try {
+    const resposta = await fetch('https://api.github.com/users/luannaalcantara');
+    const perfil = await resposta.json();
 
-        about.innerHTML = '';
+    about.innerHTML = '';
 
-        about.innerHTML = `
-      <figure class="about-image">
-        <img src="${perfil.avatar_url}" alt="Foto do perfil - ${perfil.name}">
-      </figure>
+    about.innerHTML = `
+      <div class="about-heading">
+        <div>
+          <span class="section-chip">01 - Sobre</span>
+          <h2>Sobre mim</h2>
+        </div>
+        <p>// dev que pensa em hierarquia, designer que pensa em performance.</p>
+      </div>
 
-      <article class="about-content">
-        <h2>Sobre mim</h2>
-        <p>
-                    Sou uma desenvolvedora Full Stack apaixonada por criar experiências digitais
-                    incríveis. Com habilidades em HTML, CSS, JavaScript e outras tecnologias,
-                    transformo ideias em códigos que dão vida a projetos inovadores. Meu portfólio é uma
-                    coleção de trabalhos que refletem minha dedicação e criatividade na área de desenvolvimento web.
-                    Estou sempre em busca de novos desafios e oportunidades para crescer profissionalmente.
-                    Vamos construir algo incrível juntos!
-                </p>
+      <div class="about-body">
+        <figure class="about-image">
+          <img src="${perfil.avatar_url}" alt="Foto do perfil - ${perfil.name}">
+        </figure>
+
+        <article class="about-content">
+         
+          <p>Depois de construir uma trajetória no Design, percebi que era hora de buscar novos desafios, mais qualidade de vida e espaço para crescer. Decidi recalcular a rota e mergulhei de cabeça no desenvolvimento Full Stack.</p>
+
+          <p>Hoje, meu foco é evoluir tanto na estruturação do Back-end quanto no Front-end, que é onde eu me divirto de verdade vendo as ideias ganharem forma técnica e estética. Sei que tenho um universo de coisas para aprender pela frente, mas trago a maturidade de quem sabe trabalhar com foco e dedicação mesmo em cenários de alta demanda.</p>
+
+          <p>Fora do mundo dos códigos, você provavelmente vai me encontrar jogando videogame, maratonando alguma série ou debatendo o livro do mês no clube do livro que faço parte.</p>
+
+          <p>Bora bater um papo e crescer juntos?</p>
 
         <div class="about-buttons-data">
           <div class="buttons-container">
@@ -51,108 +60,38 @@ async function getAboutGithub() {
             </div>
           </div>
         </div>
-      </article>
+        </article>
+      </div>
     `;
-    } catch (error) {
-        console.error('Erro ao buscar dados do GitHub:', error);
-    }
+  } catch (error) {
+    console.error('Erro ao buscar dados do GitHub:', error);
+  }
 }
 
 async function getProjectsGithub() {
   try {
-    const resposta = await fetch('https://api.github.com/users/luannaalcantara/repos?sort=updated&per_page=6');
-    const repositorios = await resposta.json();
+    const [reposUsuario, reposGrupo] = await Promise.all([
+      fetch('https://api.github.com/users/luannaalcantara/repos?sort=updated&per_page=100'),
+      fetch('https://api.github.com/users/twostacktech/repos?sort=updated&per_page=100')
+    ]);
 
-    swiperWrapper.innerHTML = '';
+    const meusRepositorios = await reposUsuario.json();
+    const repositoriosGrupo = await reposGrupo.json();
 
-    // Objeto com a lista de logos das linguagens
-    const linguagens = {
-      'JavaScript': 'javascript',
-      'TypeScript': 'typescript',
-      'Python': 'python',
-      'Java': 'java',
-      'HTML': 'html',
-      'CSS': 'css',
-      'PHP': 'php',
-      'C#': 'csharp',
-      'Go': 'go',
-      'Kotlin': 'kotlin',
-      'Swift': 'swift',
-      'C': 'c',
-      'C++': 'c_plus',
-      'GitHub': 'github'
-    };
+    const projetosIndividuais = meusRepositorios
+      .slice(0, 6);
 
-    repositorios.forEach(repositorio => {
+    const projetosEmGrupo = repositoriosGrupo
+      .filter(repositorio => !repositorio.fork)
+      .slice(0, 6);
 
-      // Seleciona o nome da linguagem padrão do repositório
-      const linguagem = repositorio.language || 'GitHub';
-
-      // Seleciona o logo da linguagem padrão do repositório
-      const logo = linguagens[linguagem] ?? linguagens['GitHub'];
-
-      // Constrói a URL que aponta para o logo da Linguagem padrão do repositório
-      const urlLogo = `./assets/icons/languages/${logo}.svg`;
-
-      // Formata o nome do repositório
-      const nomeFormatado = repositorio.name
-        .replace(/[-_]/g, ' ')
-        .replace(/[^a-zA-Z0-9\s]/g, '')
-        .toUpperCase();
-
-      // Função para truncar texto da descrição
-      const truncar = (texto, limite) => texto.length > limite
-        ? texto.substring(0, limite) + '...'
-        : texto;
-
-      // Define a descrição do Repositório
-      const descricao = repositorio.description
-        ? truncar(repositorio.description, 100)
-        : 'Projeto desenvolvido no GitHub';
-
-      // tags
-      const tags = repositorio.topics.length > 0
-        ? repositorio.topics.slice(0, 3).map(topic => `<span class="tag">${topic}</span>`).join('')
-        : `<span class="tag">${linguagem}</span>`;
-
-      // Cria o Botão Deploy
-      const botaoDeploy = repositorio.homepage
-        ? `<a href="${repositorio.homepage}" target="_blank" class="botao-outline botao-sm">Deploy</a>`
-        : '';
-
-      // Botões de ação
-      const botoesAcao = `
-        <div class="project-buttons">
-          <a href="${repositorio.html_url}" target="_blank" class="botao botao-sm">
-            GitHub
-          </a>
-          ${botaoDeploy}
-        </div>
-      `;
-
-      swiperWrapper.innerHTML += `
-        <div class="swiper-slide">
-          <article class="project-card">
-            <div class="project-image">
-              <img src="${urlLogo}"
-                alt="Icone ${linguagem}"
-                onerror="this.onerror=null; this.src='./assets/icons/languages/github.svg';">
-            </div>
-
-            <div class="project-content">
-              <h3>${nomeFormatado}</h3>
-              <p>${descricao}</p>
-              <div class="project-tags">${tags}</div>
-              ${botoesAcao}
-            </div>
-          </article>
-        </div>
-      `;
-    });
+    renderizarProjetos(projetosIndividuais, swiperWrapper);
+    renderizarProjetos(projetosEmGrupo, groupSwiperWrapper);
 
     // Inicia o Carrossel
     // Função de inicialização do Carrossel - Swiper
-   iniciarSwiper();
+    iniciarSwiper('.projects-swiper');
+    iniciarSwiper('.group-projects-swiper');
 
   } catch (error) {
     console.error('Erro ao buscar repositórios:', error);
@@ -160,8 +99,8 @@ async function getProjectsGithub() {
 }
 
 // SWIPER//
-function iniciarSwiper() {
-  new Swiper('.projects-swiper', {
+function iniciarSwiper(seletor) {
+  new Swiper(seletor, {
     slidesPerView: 1,
     spaceBetween: 24,
     loop: true,
@@ -177,12 +116,12 @@ function iniciarSwiper() {
     },
 
     navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
+      nextEl: `${seletor} .swiper-button-next`,
+      prevEl: `${seletor} .swiper-button-prev`,
     },
 
     pagination: {
-      el: '.swiper-pagination',
+      el: `${seletor} .swiper-pagination`,
       clickable: true,
     },
 
@@ -192,8 +131,97 @@ function iniciarSwiper() {
     },
   });
 }
+
+function ehProjetoEmGrupo(repositorio) {
+  const termos = ['grupo', 'equipe', 'team', 'integrador', 'projeto-final', 'projeto final'];
+  const nome = repositorio.name.toLowerCase();
+  const descricao = (repositorio.description || '').toLowerCase();
+  const topics = repositorio.topics.join(' ').toLowerCase();
+
+  return termos.some(termo =>
+    nome.includes(termo) || descricao.includes(termo) || topics.includes(termo)
+  );
+}
+
+function renderizarProjetos(repositorios, wrapper) {
+  if (!wrapper) return;
+
+  wrapper.innerHTML = '';
+
+  const linguagens = {
+    'JavaScript': 'javascript',
+    'TypeScript': 'typescript',
+    'Python': 'python',
+    'Java': 'java',
+    'HTML': 'html',
+    'CSS': 'css',
+    'PHP': 'php',
+    'C#': 'csharp',
+    'Go': 'go',
+    'Kotlin': 'kotlin',
+    'Swift': 'swift',
+    'C': 'c',
+    'C++': 'c_plus',
+    'GitHub': 'github'
+  };
+
+  repositorios.forEach(repositorio => {
+    const linguagem = repositorio.language || 'GitHub';
+    const logo = linguagens[linguagem] ?? linguagens['GitHub'];
+    const urlLogo = `./assets/icons/languages/${logo}.svg`;
+
+    const nomeFormatado = repositorio.name
+      .replace(/[-_]/g, ' ')
+      .replace(/[^a-zA-Z0-9\s]/g, '')
+      .toUpperCase();
+
+    const truncar = (texto, limite) => texto.length > limite
+      ? texto.substring(0, limite) + '...'
+      : texto;
+
+    const descricao = repositorio.description
+      ? truncar(repositorio.description, 100)
+      : 'Projeto desenvolvido no GitHub';
+
+    const tags = repositorio.topics.length > 0
+      ? repositorio.topics.slice(0, 3).map(topic => `<span class="tag">${topic}</span>`).join('')
+      : `<span class="tag">${linguagem}</span>`;
+
+    const botaoDeploy = repositorio.homepage
+      ? `<a href="${repositorio.homepage}" target="_blank" class="botao-outline botao-sm">Deploy</a>`
+      : '';
+
+    const botoesAcao = `
+      <div class="project-buttons">
+        <a href="${repositorio.html_url}" target="_blank" class="botao botao-sm">
+          GitHub
+        </a>
+        ${botaoDeploy}
+      </div>
+    `;
+
+    wrapper.innerHTML += `
+      <div class="swiper-slide">
+        <article class="project-card">
+          <div class="project-image">
+            <img src="${urlLogo}"
+              alt="Icone ${linguagem}"
+              onerror="this.onerror=null; this.src='./assets/icons/languages/github.svg';">
+          </div>
+
+          <div class="project-content">
+            <h3>${nomeFormatado}</h3>
+            <p>${descricao}</p>
+            <div class="project-tags">${tags}</div>
+            ${botoesAcao}
+          </div>
+        </article>
+      </div>
+    `;
+  });
+}
 // Função de Validação do Formulário
-formulario.addEventListener('submit', function(event) {
+formulario.addEventListener('submit', function (event) {
   event.preventDefault();
 
   document.querySelectorAll('form span')
@@ -242,7 +270,7 @@ formulario.addEventListener('submit', function(event) {
     submitButton.disabled = true;
     submitButton.textContent = 'Enviando...';
 
- formulario.submit()
+    formulario.submit()
   }
 });
 
